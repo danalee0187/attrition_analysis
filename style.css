@@ -230,3 +230,8 @@ td.quit { color: var(--deep); font-weight: 700; }
   main { padding: 0 !important; margin: 0; }
   .sheet { max-width: none; width: 100%; border: 0; padding: 0; }
 }
+
+/* 원인 분석: 한 문장은 한 줄 (좁은 화면에서는 자연스럽게 줄바꿈) */
+.sheet { container-type: inline-size; }
+.sheet .line { display: block; }
+@container (min-width: 620px) { .sheet .line { white-space: nowrap; } }
